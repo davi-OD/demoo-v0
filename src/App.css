@@ -1,0 +1,224 @@
+.logo.vite:hover {
+  filter: drop-shadow(0 0 2em #747bff);
+}
+
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafb);
+}
+:root {
+  font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+
+  color: #0f0f0f;
+  background-color: transparent;
+
+  /* Theme tokens (light defaults) */
+  --fg: #0f0f0f;
+  --bg: rgba(255, 255, 255, 0.12);
+  --bg-hover: rgba(255, 255, 255, 0.18);
+  --bg-active: rgba(255, 255, 255, 0.24);
+  --border: rgba(255, 255, 255, 0.45);
+  --shadow-inset: rgba(255, 255, 255, 0.15);
+  --shadow-drop: rgba(0, 0, 0, 0.12);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: transparent;
+  /* Hide scrollbars across browsers */
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* Chrome, Safari, and Opera */
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.container {
+  margin: 0 auto;
+  padding-top: 10vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  width: min(960px, 92%);
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+  border-radius: 16px;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  box-shadow: none;
+}
+
+.drag-button {
+  -webkit-app-region: drag;
+  user-select: none;
+  align-self: center;
+  padding: 0.9rem 1.4rem;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 0 0 1px var(--shadow-inset), 0 6px 20px var(--shadow-drop);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.drag-button:hover {
+  transform: translateY(-1px);
+  background: var(--bg-hover);
+  border-color: var(--border);
+}
+
+.drag-button:active {
+  transform: translateY(0);
+  background: var(--bg-active);
+}
+
+/* Remove old dark-mode button override block if present below */
+/* Draggable/no-drag helpers */
+.no-drag { -webkit-app-region: no-drag; }
+
+/* Theme selector */
+.theme-toggle {
+  -webkit-app-region: no-drag;
+  user-select: none;
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.45rem 0.7rem;
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 0 0 1px var(--shadow-inset), 0 4px 16px var(--shadow-drop);
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: 0.75s;
+}
+
+.logo.tauri:hover {
+  filter: drop-shadow(0 0 2em #24c8db);
+}
+
+.row {
+  display: flex;
+  justify-content: center;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+
+a:hover {
+  color: #535bf2;
+}
+
+h1 {
+  text-align: center;
+}
+
+input,
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  color: #0f0f0f;
+  background-color: #ffffff;
+  transition: border-color 0.25s;
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.2);
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: #396cd8;
+}
+button:active {
+  border-color: #396cd8;
+  background-color: #e8e8e8;
+}
+
+input,
+button {
+  outline: none;
+}
+
+#greet-input {
+  margin-right: 5px;
+}
+
+html[data-theme="light"] {
+  --fg: #0f0f0f;
+  --bg: rgba(255, 255, 255, 0.12);
+  --bg-hover: rgba(255, 255, 255, 0.18);
+  --bg-active: rgba(255, 255, 255, 0.24);
+  --border: rgba(255, 255, 255, 0.45);
+  --shadow-inset: rgba(255, 255, 255, 0.15);
+  --shadow-drop: rgba(0, 0, 0, 0.12);
+}
+
+html[data-theme="dark"] {
+  --fg: #f6f6f6;
+  --bg: rgba(15, 15, 15, 0.25);
+  --bg-hover: rgba(15, 15, 15, 0.35);
+  --bg-active: rgba(15, 15, 15, 0.45);
+  --border: rgba(255, 255, 255, 0.25);
+  --shadow-inset: rgba(255, 255, 255, 0.08);
+  --shadow-drop: rgba(0, 0, 0, 0.40);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color: #f6f6f6;
+    background-color: transparent;
+  }
+
+  body { background: transparent; }
+
+  a:hover {
+    color: #24c8db;
+  }
+
+  input,
+  button {
+    color: #ffffff;
+    background-color: rgba(15, 15, 15, 0.70);
+  }
+  button:active {
+    background-color: #0f0f0f69;
+  }
+}
